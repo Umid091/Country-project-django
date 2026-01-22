@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>{{ countries.name }} haqida batafsil</h1>
+
+<a href="{% url 'update' countries.id %}">
+    <button type="button">tahrirlash</button>
+    <a href="{% url 'delete' countries.id %}">
+        <button type="button">delete </button>
+    </a>
+</a>
+<ul>
+    <li>Poytaxti: {{ countries.capital }}</li>
+    <li>Aholisi: {{ countries.population }}</li>
+    <li>Maydoni: {{ countries.area }}</li>
+    <li>Qo'shilgan vaqti: {{ countries.created_at }}</li>
+</ul>
+
+</body>
+</html>
