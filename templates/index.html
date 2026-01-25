@@ -9,138 +9,212 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff00c1;
+            --bg-dark: #05050a;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+        }
+
         body {
-            background-color: #0a0a12;
+            background-color: var(--bg-dark);
             background-image:
-                radial-gradient(circle at 50% 50%, rgba(32, 32, 64, 0.5) 0%, rgba(10, 10, 18, 1) 100%),
-                linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 40px 40px, 40px 40px;
+                radial-gradient(circle at 20% 30%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 193, 0.05) 0%, transparent 40%);
             color: #e0e0e0;
             font-family: 'Rajdhani', sans-serif;
             min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navbatdagi darajadagi xabarnoma */
+        .cyber-alert {
+            background: rgba(0, 0, 0, 0.9) !important;
+            border: none !important;
+            border-left: 4px solid var(--neon-blue) !important;
+            color: var(--neon-blue) !important;
+            border-radius: 0 !important;
+            font-family: 'Orbitron', sans-serif;
+            backdrop-filter: blur(10px);
+            letter-spacing: 1px;
         }
 
         .header-neon {
-            padding: 60px 0;
-            text-align: center;
-            border-bottom: 2px solid rgba(0, 242, 255, 0.1);
-            background: rgba(0, 0, 0, 0.3);
-            margin-bottom: 50px;
+            padding: 80px 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+            position: relative;
         }
 
+        /* Sarlavha animatsiyasi */
         .main-title {
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
-            letter-spacing: 8px;
-            color: #00f2ff;
-            text-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
-            margin-bottom: 5px;
+            letter-spacing: 12px;
+            background: linear-gradient(90deg, #fff, var(--neon-blue), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+            text-transform: uppercase;
         }
+
+        @keyframes shine { to { background-position: 200% center; } }
 
         .system-status {
-            color: #ff00c1;
-            font-size: 0.8rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-bottom: 25px;
-            animation: blink 1.5s infinite;
-        }
-
-        @keyframes blink { 50% { opacity: 0.3; } }
-
-        .btn-neon {
-            border: 1px solid #00f2ff;
-            color: #00f2ff;
-            background: rgba(0, 242, 255, 0.05);
-            padding: 12px 35px;
-            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-pink);
             font-size: 0.75rem;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
+            letter-spacing: 5px;
+            font-weight: bold;
+            text-shadow: 0 0 10px var(--neon-pink);
         }
 
-        .btn-neon:hover {
-            background: #00f2ff;
-            color: #000;
-            box-shadow: 0 0 40px rgba(0, 242, 255, 0.5);
-        }
-
-        .country-node {
-            background: rgba(255, 255, 255, 0.02);
-            border-left: 5px solid #00f2ff;
-            padding: 25px;
-            margin-bottom: 15px;
+        /* Yangi "Niabichniy" Tugma */
+        .btn-neon {
+            position: relative;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 12px 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            overflow: hidden;
             transition: 0.4s;
-            text-decoration: none;
+            background: transparent;
+            z-index: 1;
+        }
+
+        .btn-neon::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 242, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-neon:hover::before { left: 100%; }
+        .btn-neon:hover {
+            box-shadow: 0 0 20px var(--neon-blue);
+            text-shadow: 0 0 5px #fff;
+            color: #fff;
+        }
+
+        /* Davlat kartochkalari - Glassmorphism style */
+        .country-node {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            margin-bottom: 20px;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: relative;
+            clip-path: polygon(0 0, 97% 0, 100% 30%, 100% 100%, 3% 100%, 0 70%);
         }
 
         .country-node:hover {
-            background: rgba(0, 242, 255, 0.08);
-            border-left: 5px solid #ff00c1;
-            transform: translateX(10px);
+            background: rgba(0, 242, 255, 0.03);
+            border-color: var(--neon-blue);
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         .node-label {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.5rem;
             color: #fff;
-            margin: 0;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
         }
 
-        .node-sub {
-            color: #00f2ff;
-            font-size: 0.85rem;
-            margin-top: 5px;
+        .id-badge {
+            background: rgba(255, 0, 193, 0.1);
+            color: var(--neon-pink);
+            padding: 5px 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            border: 1px solid var(--neon-pink);
+            margin-right: 20px;
+        }
+
+        .btn-logout {
+            color: #fff;
+            background: var(--neon-pink);
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-family: 'Orbitron', sans-serif;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            transition: 0.3s;
+        }
+
+        .btn-logout:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .action-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            color: var(--neon-blue);
+            border-bottom: 1px solid var(--neon-blue);
+            padding-bottom: 2px;
         }
     </style>
 </head>
 <body>
 
-<div class="header-neon">
-    <div class="container text-center">
-        <h1 class="main-title">GEO-MARKAZ v1.0</h1>
-        <div class="system-status">● TIZIM HOLATI: FAOL</div>
-
-        <a href="{% url 'create' %}" class="btn-neon">
-            <i class="fas fa-plus-circle me-2"></i> YANGI DAVLAT QO'SHISH
-        </a>
-    </div>
+<div class="container pt-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert cyber-alert alert-dismissible fade show shadow" role="alert">
+                <i class="fas fa-ghost me-2"></i>
+                {{ message|upper }}
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
 </div>
 
-<div class="container mb-5">
+<header class="header-neon">
+    <div class="container text-center">
+        <h1 class="main-title mb-3">Geo-Markaz 1.0</h1>
+        <div class="system-status mb-4">
+            <i class="fas fa-circle-notch fa-spin me-2" style="font-size: 8px;"></i>
+            DATACENTER: ONLINE
+            {% if user.is_authenticated %}
+                <span class="mx-2">|</span> ID: {{ user.username|upper }}
+                <a href="{% url 'logout' %}" class="btn btn-logout ms-3">LOGOUT</a>
+            {% endif %}
+        </div>
+
+        <a href="{% url 'create' %}" class="btn-neon text-decoration-none">
+            <i class="fas fa-plus me-2"></i> Yangi Obyektni Kiriting
+        </a>
+    </div>
+</header>
+
+<div class="container pb-5">
     <div class="row justify-content-center">
-        <div class="col-lg-9">
-            <h5 class="mb-4 text-info" style="letter-spacing: 2px;">
-                <i class="fas fa-list me-2"></i> RO'YXATDAGI OBYEKTLAR:
-            </h5>
+        <div class="col-lg-10">
+            <p class="text-muted small mb-4" style="letter-spacing: 3px;">
+                <i class="fas fa-database me-2"></i> BAZADAGI MAVJUD DAVLATLAR:
+            </p>
 
             {% for davlat in data %}
-            <a href="{% url 'detail' davlat.id %}" class="country-node shadow">
+            <a href="{% url 'detail' davlat.id %}" class="country-node text-decoration-none shadow-sm">
                 <div class="d-flex align-items-center">
-                    <div style="margin-right: 25px; border-right: 1px solid rgba(0,242,255,0.2); padding-right: 20px;">
-                        <span style="color: #ff00c1; font-weight: bold;">ID: {{ davlat.id }}</span>
-                    </div>
+                    <div class="id-badge">#{{ davlat.id }}</div>
                     <div>
-                        <h3 class="node-label">{{ davlat.name }}</h3>
-                        <p class="node-sub">
-                            <i class="fas fa-map-pin me-2"></i>Poytaxt: {{ davlat.capital }}
-                        </p>
+                        <h3 class="node-label mb-1">{{ davlat.name }}</h3>
+                        <div class="small text-info opacity-75">
+                            <i class="fas fa-crosshairs me-2"></i>Capital: {{ davlat.capital }}
+                        </div>
                     </div>
                 </div>
-                <div class="action-trigger">
-                    <span class="badge border border-info text-info">KO'RISH</span>
-                </div>
+                <div class="action-tag">OPEN_FILE</div>
             </a>
             {% empty %}
-            <div class="text-center py-5" style="border: 1px dashed rgba(0, 242, 255, 0.3);">
-                <p class="text-info fs-5">Hozircha ma'lumotlar kiritilmagan.</p>
+            <div class="text-center py-5 border border-secondary border-dashed opacity-50">
+                <p class="orbitron">Ma'lumot topilmadi.</p>
             </div>
             {% endfor %}
         </div>
